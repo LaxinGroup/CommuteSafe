@@ -32,9 +32,9 @@ import java.util.UUID;
  *  GET /oauth/google/init      → redirect to Google consent screen
  *  GET /oauth/google/callback  → exchange code, resolve or create user, set session
  *
- * Required context-params in web.xml:
- *  google.client.id     – OAuth 2.0 Client ID from Google Cloud Console
- *  google.client.secret – OAuth 2.0 Client Secret from Google Cloud Console
+ * Configuration (environment variable, falling back to web.xml context-param):
+ *  GOOGLE_CLIENT_ID     / google.client.id     – OAuth 2.0 Client ID
+ *  GOOGLE_CLIENT_SECRET / google.client.secret – OAuth 2.0 Client Secret
  */
 @WebServlet("/oauth/google/*")
 public class GoogleAuthServlet extends HttpServlet {
@@ -49,6 +49,15 @@ public class GoogleAuthServlet extends HttpServlet {
     private final UserService       userDAO       = new UserService();
     private final RememberMeService rememberMeDAO = new RememberMeService();
 
+    /** Environment variable first, then web.xml context-param (local dev fallback). */
+    private String config(String envName, String paramName) {
+        String value = System.getenv(envName);
+        if (value == null || value.isBlank()) {
+            value = getServletContext().getInitParameter(paramName);
+        }
+        return value;
+    }
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
@@ -56,8 +65,8 @@ public class GoogleAuthServlet extends HttpServlet {
         String path = req.getPathInfo();
         if (path == null) path = "/";
 
-        String clientId     = getServletContext().getInitParameter("google.client.id");
-        String clientSecret = getServletContext().getInitParameter("google.client.secret");
+        String clientId     = config("GOOGLE_CLIENT_ID", "google.client.id");
+        String clientSecret = config("GOOGLE_CLIENT_SECRET", "google.client.secret");
 
         if (clientId == null || clientId.isBlank() || "YOUR_GOOGLE_CLIENT_ID".equals(clientId)) {
             req.setAttribute("error", "Google Sign-In is not configured on this server.");

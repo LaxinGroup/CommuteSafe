@@ -36,6 +36,11 @@ services:
       - key: SMTP_PASS
         sync: false     # set manually in Render dashboard (Gmail App Password)
 
+      # ── Google OAuth (Sign in with Google) ───────────────────────────────
+      - key: GOOGLE_CLIENT_ID
+        sync: false     # set manually in Render dashboard
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false     # set manually in Render dashboard
       # ── Google Maps JavaScript API ────────────────────────────────────────
       - key: GOOGLE_MAPS_KEY
         value: "AIzaSyBeyYIneNJZdPIyHUSBFZ8VycV9uomRsTA"  # Maps JS API key

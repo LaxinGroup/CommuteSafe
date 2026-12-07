@@ -9,7 +9,8 @@
 
     <!--
         Google OAuth 2.0 credentials.
-        Replace the placeholder values with your real credentials from:
+        Set the GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET environment variables
+        (checked first). Never commit real values here. Credentials come from:
         https://console.cloud.google.com/apis/credentials
         Authorised redirect URI to register: {app-base-url}/oauth/google/callback
     -->
